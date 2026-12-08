@@ -1,0 +1,537 @@
+:root {
+  color-scheme: dark;
+  background: #111;
+  font-family: sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #111 url("assests/background.PNG") center / cover no-repeat;
+}
+
+.scene.is-shaking {
+  animation: screen-shake 0.12s linear infinite;
+}
+
+.scene.is-flashing::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: #f00;
+  content: "";
+  opacity: 0.12;
+  pointer-events: none;
+  animation: red-flash 0.28s ease-in-out infinite alternate;
+}
+
+.blood-overlay {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transform-origin: center;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.scene.is-flashing .blood-overlay {
+  visibility: visible;
+  animation: blood-glitch-top 0.42s steps(1, end) infinite;
+}
+
+.scene.is-flashing .blood-overlay--bottom {
+  animation-name: blood-glitch-bottom;
+}
+
+.swan {
+  position: absolute;
+  z-index: 1;
+  top: -1vw;
+  width: min(100vw, 1500px);
+  height: auto;
+  pointer-events: none;
+  transform-origin: 50% 52%;
+  animation: sway 5s ease-in-out infinite alternate;
+  will-change: transform, filter;
+  transition: filter 120ms ease-out;
+}
+
+.scene.is-action-blurred .swan,
+.scene.is-action-blurred .tracked-hand {
+  filter: blur(2.4px);
+}
+
+.swan--left {
+  left: -30vw;
+  animation-delay: -1.7s;
+}
+
+.swan--middle {
+  left: 0;
+  animation-delay: -3.2s;
+}
+
+.swan--right {
+  left: 30vw;
+  animation-delay: -0.5s;
+}
+
+.swan.is-eating {
+  animation: sway-and-eat 0.55s ease-in-out infinite alternate;
+}
+
+.fish-base,
+.fish-frame {
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.fish-base--left,
+.fish-frame--left {
+  top: 18%;
+  left: -35.5%;
+}
+
+.fish-base--middle,
+.fish-frame--middle {
+  top: -28.5%;
+  left: 5.5%;
+}
+
+.fish-base--right,
+.fish-frame--right {
+  top: -2.7%;
+  left: 34.5%;
+}
+
+.fish-base.is-visible,
+.fish-frame.is-visible {
+  visibility: visible;
+}
+
+.ducks {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.duck {
+  position: absolute;
+  display: block;
+  max-width: none;
+  opacity: 1;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.duck__sprite {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+
+.duck.is-eating .duck__sprite {
+  animation: sway-and-eat 0.55s ease-in-out infinite alternate;
+}
+
+.duck--from-top {
+  animation: duck-enter-top 3.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.duck--from-left {
+  animation: duck-enter-left 3.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.duck--from-right {
+  animation: duck-enter-right 3.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.duck.is-floating.duck--from-top {
+  animation: duck-float-top 11s ease-in-out infinite;
+}
+
+.duck.is-floating.duck--from-left {
+  animation: duck-float-left 12s ease-in-out infinite;
+}
+
+.duck.is-floating.duck--from-right {
+  animation: duck-float-right 10s ease-in-out infinite;
+}
+
+.duck.is-swimming-away.duck--from-top {
+  animation: duck-swim-away-top 1.8s ease-in forwards;
+}
+
+.duck.is-swimming-away.duck--from-left {
+  animation: duck-swim-away-left 1.8s ease-in forwards;
+}
+
+.duck.is-swimming-away.duck--from-right {
+  animation: duck-swim-away-right 1.8s ease-in forwards;
+}
+
+@keyframes duck-enter-top {
+  from {
+    opacity: 0;
+    transform: translateY(-120vh);
+  }
+
+  20%,
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes duck-enter-left {
+  from {
+    opacity: 0;
+    transform: translateX(-120vw);
+  }
+
+  20%,
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes duck-enter-right {
+  from {
+    opacity: 0;
+    transform: translateX(120vw);
+  }
+
+  20%,
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes duck-float-top {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+
+  25% {
+    transform: translate(1.8vw, -1vh) rotate(2deg);
+  }
+
+  50% {
+    transform: translate(2.4vw, 1.6vh) rotate(1deg);
+  }
+
+  75% {
+    transform: translate(-1.2vw, 2vh) rotate(-2deg);
+  }
+}
+
+@keyframes duck-float-left {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+
+  25% {
+    transform: translate(1.4vw, 1.4vh) rotate(-2deg);
+  }
+
+  50% {
+    transform: translate(3vw, -1vh) rotate(1deg);
+  }
+
+  75% {
+    transform: translate(1vw, -2vh) rotate(2deg);
+  }
+}
+
+@keyframes duck-float-right {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+
+  25% {
+    transform: translate(-1.2vw, 1.2vh) rotate(2deg);
+  }
+
+  50% {
+    transform: translate(-2.2vw, -1vh) rotate(-1deg);
+  }
+
+  75% {
+    transform: translate(1vw, -2vh) rotate(-2deg);
+  }
+}
+
+@keyframes duck-swim-away-top {
+  from {
+    opacity: 1;
+    transform: var(--duck-start-transform);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-120vh);
+  }
+}
+
+@keyframes duck-swim-away-left {
+  from {
+    opacity: 1;
+    transform: var(--duck-start-transform);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(-120vw);
+  }
+}
+
+@keyframes duck-swim-away-right {
+  from {
+    opacity: 1;
+    transform: var(--duck-start-transform);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(120vw);
+  }
+}
+
+.hands {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tracked-hand {
+  position: absolute;
+  max-width: 90vw;
+  height: auto;
+  transform-origin: center;
+  will-change: left, top, transform, filter;
+  transition: filter 120ms ease-out;
+}
+
+#camera {
+  display: none;
+}
+
+.camera-button {
+  position: absolute;
+  z-index: 4;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  padding: 14px;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(12 12 12 / 70%);
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.camera-button:hover {
+  background: rgb(12 12 12 / 92%);
+  transform: scale(1.06);
+}
+
+.camera-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.camera-button[aria-pressed="true"] {
+  background: #672a2a;
+}
+
+.camera-button svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(-1.2vw) rotate(-1.6deg);
+  }
+
+  to {
+    transform: translateX(1.2vw) rotate(1.6deg);
+  }
+}
+
+@keyframes sway-and-eat {
+  from {
+    transform: translateX(-1.2vw) translateY(0) rotate(-1.6deg);
+  }
+
+  to {
+    transform: translateX(1.2vw) translateY(9px) rotate(1.6deg);
+  }
+}
+
+@keyframes screen-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(3px, -2px);
+  }
+
+  50% {
+    transform: translate(-3px, 2px);
+  }
+
+  75% {
+    transform: translate(2px, 3px);
+  }
+}
+
+@keyframes blood-glitch-top {
+  0%,
+  11%,
+  100% {
+    transform: translate(-8px, -4px) rotate(-0.45deg) skewX(-0.6deg);
+  }
+
+  13%,
+  28% {
+    transform: translate(16px, -8px) rotate(0.85deg) skewX(1.4deg);
+  }
+
+  30%,
+  48% {
+    transform: translate(-13px, 7px) rotate(-0.7deg) skewX(-1.2deg);
+  }
+
+  50%,
+  69% {
+    transform: translate(6px, 11px) rotate(0.35deg) skewX(0.9deg);
+  }
+
+  71%,
+  87% {
+    transform: translate(-11px, -6px) rotate(-0.9deg) skewX(-1.5deg);
+  }
+
+  89% {
+    transform: translate(-4px, 10px) rotate(0.6deg) skewX(0.8deg);
+  }
+}
+
+@keyframes blood-glitch-bottom {
+  0%,
+  11%,
+  100% {
+    transform: translate(8px, 4px) rotate(0.45deg) skewX(0.6deg);
+  }
+
+  13%,
+  28% {
+    transform: translate(-16px, 8px) rotate(-0.85deg) skewX(-1.4deg);
+  }
+
+  30%,
+  48% {
+    transform: translate(13px, -7px) rotate(0.7deg) skewX(1.2deg);
+  }
+
+  50%,
+  69% {
+    transform: translate(-6px, -11px) rotate(-0.35deg) skewX(-0.9deg);
+  }
+
+  71%,
+  87% {
+    transform: translate(11px, 6px) rotate(0.9deg) skewX(1.5deg);
+  }
+
+  89% {
+    transform: translate(4px, -10px) rotate(-0.6deg) skewX(-0.8deg);
+  }
+}
+
+@keyframes red-flash {
+  to {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swan {
+    animation-duration: 12s;
+  }
+
+  .scene.is-shaking {
+    animation: none;
+  }
+
+  .scene.is-flashing::after {
+    animation: none;
+    opacity: 0.2;
+  }
+
+  .scene.is-flashing .blood-overlay {
+    animation: none;
+  }
+
+  .duck--from-top,
+  .duck--from-left,
+  .duck--from-right,
+  .duck.is-swimming-away.duck--from-top,
+  .duck.is-swimming-away.duck--from-left,
+  .duck.is-swimming-away.duck--from-right {
+    animation-duration: 0.01ms;
+  }
+
+  .duck.is-floating {
+    animation: none;
+  }
+
+  .duck.is-eating .duck__sprite {
+    animation: none;
+  }
+}

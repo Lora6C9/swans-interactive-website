@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Swans</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="scene" aria-label="Swans">
+      <img class="swan swan--left" id="left-swan" src="assests/Left_Swan.PNG" alt="">
+      <img class="swan swan--middle" id="middle-swan" src="assests/Middle_Swan.PNG" alt="">
+      <img class="swan swan--right" id="right-swan" src="assests/Right_Swan.PNG" alt="">
+      <img class="fish-base fish-base--left" id="left-fish" src="assests/Left_Fish.PNG" alt="" aria-hidden="true">
+      <img class="fish-frame fish-frame--left" id="left-fish-frame" src="assests/Left_Fish1.PNG" alt="" aria-hidden="true">
+      <img class="fish-base fish-base--middle" id="middle-fish" src="assests/Middle_Fish.PNG" alt="" aria-hidden="true">
+      <img class="fish-frame fish-frame--middle" id="middle-fish-frame" src="assests/Middle_Fish1.PNG" alt="" aria-hidden="true">
+      <img class="fish-base fish-base--right" id="right-fish" src="assests/Right_Fish.PNG" alt="" aria-hidden="true">
+      <img class="fish-frame fish-frame--right" id="right-fish-frame" src="assests/Right_Fish1.PNG" alt="" aria-hidden="true">
+      <div class="ducks" id="ducks" aria-hidden="true"></div>
+      <div class="hands" id="hands" aria-hidden="true"></div>
+      <img class="blood-overlay blood-overlay--top" src="assests/Top_Blood.PNG" alt="" aria-hidden="true">
+      <img class="blood-overlay blood-overlay--bottom" src="assests/Bottom_Blood.PNG" alt="" aria-hidden="true">
+      <video id="camera" autoplay playsinline muted></video>
+      <button class="camera-button" id="camera-button" type="button" aria-label="Start camera" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"></path>
+          <circle cx="12" cy="13.5" r="4"></circle>
+        </svg>
+      </button>
+    </main>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
